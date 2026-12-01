@@ -99,6 +99,22 @@ A partial check helps too. Say which sections you went through, and leave `check
 
 The editor and the app's messages work in any language, whatever the screens can draw.
 
+### Norwegian Bokmål
+
+`nb.json` adds Bokmål to the existing language selector. It follows a Home Assistant profile set to `nb` in Automatic,
+or can be selected under Language & region. The editor and app need the build that includes this file; each screen
+needs to be rebuilt to take the language's firmware texts and the Bokmål texts of its installed plugins.
+
+The initial draft is marked `checked: false`. Screen texts and the waste plugin's setup flow have been reviewed,
+but the rest of the editor and app still need a speaker's review. Calendar and number formats come from CLDR.
+For display pages use `side`, and for positions in the grid use `plass`. Keep product names such as ESPHome Web
+unchanged.
+Home Assistant state words come from its official Core and Frontend distributions, with its English fallback where
+the upstream Bokmål translation has no word. Do not translate those state words by hand.
+
+The language adds no fonts, settings keys or protocol fields. Only the selected language's text table is built into
+the firmware. The existing language check measures short tile lines with the screen's own fonts, including Bokmål.
+
 ### Letters
 
 The five text fonts of every screen carry the Latin letters European languages use, and nothing more, because flash is
@@ -136,7 +152,7 @@ A language's `_meta.plural` names its rule. The languages column names every lan
 
 | Rule | Languages | Forms |
 | --- | --- | --- |
-| `one_other` | English (US and UK), Dutch, German, Hungarian, Italian, Portuguese, Spanish; _the Nordic languages_ | one \| other: `1 hour ago \| {n} hours ago` |
+| `one_other` | English (US and UK), Dutch, German, Hungarian, Italian, Norwegian Bokmål, Portuguese, Spanish; _the Nordic languages_ | one \| other: `1 hour ago \| {n} hours ago` |
 | `one_upto_1` | French; _Brazilian Portuguese_ | the first form for 0 and 1 |
 | `slavic_pl` | Polish | one \| few (2-4, 22-24, ...) \| many |
 | `east_slavic` | Russian; _Ukrainian_ | one \| few \| many |
